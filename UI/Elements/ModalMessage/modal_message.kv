@@ -1,0 +1,76 @@
+<ModalMessage@ModalView>:
+    title: ""
+    message: ""
+    size_hint: None, None
+    width: min(self.parent.width * 0.8, dp(550)) if self.parent else dp(550)
+    auto_dismiss: True
+    background: ''
+    background_color: 0, 0, 0, 0
+
+    BoxLayout:
+        id: content
+        orientation: 'vertical'
+        spacing: dp(15)
+        padding: dp(20), dp(15), dp(20), dp(20)
+        size_hint_y: None
+        height: self.minimum_height
+
+        canvas.before:
+            Color:
+                rgba: 1, 1, 1, 1
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [dp(15)] * 4
+
+        Label:
+            id: title
+            text: root.title
+            halign: 'center'
+            valign: 'middle'
+            font_size: '20sp'
+            color: 0, 0, 0, 1
+            size_hint_y: None
+            height: dp(30)
+            text_size: self.width - dp(40), None
+            on_texture_size:
+                self.height = self.texture_size[1]
+
+        Label:
+            id: message
+            text: root.message
+            halign: 'center'
+            valign: 'middle'
+            color: 0.1, 0.1, 0.1, 1
+            size_hint_y: None
+            text_size: self.width - dp(40), None
+            on_texture_size:
+                self.height = self.texture_size[1]
+
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: dp(40)
+
+            AnchorLayout:
+                anchor_x: 'center'
+                anchor_y: 'center'
+
+                Button:
+                    text: "Закрыть"
+                    size_hint: None, None
+                    height: dp(40)
+                    width: self.texture_size[0] + dp(40)
+                    padding: dp(40)
+                    background_normal: ''
+                    background_down: ''
+                    background_color: 0, 0, 0, 0
+                    color: 1, 1, 1, 1
+                    on_release: root.dismiss()
+                    canvas.before:
+                        Color:
+                            rgba: 0, 0, 0, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [dp(10)] * 4

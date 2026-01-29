@@ -1,0 +1,77 @@
+#:import Window kivy.core.window.Window
+#:import ButtonBehavior kivy.uix.behaviors.ButtonBehavior
+
+<DocumentItem@ButtonBehavior+BoxLayout>:
+    id_document: None
+    title: ''
+    first_page: ''
+    pages: 0
+    release_callback: None
+
+    size_hint: 1, None
+    height: Window.height * 0.1
+    orientation: 'horizontal'
+    spacing: dp(10)
+    padding: dp(5)
+    on_release:
+        if root.release_callback: root.release_callback(root)
+    canvas.before:
+        Color:
+            rgba: 0, 0, 0, 1
+        Line:
+            rounded_rectangle: [self.x, self.y, self.width, self.height, dp(10)]
+            width: 2
+
+    BoxLayout:
+        size_hint_x: None
+        width: self.height
+        canvas.before:
+            Color:
+                rgba: 0.9, 0.9, 0.9, 1
+            RoundedRectangle:
+                pos: self.pos[0] + dp(1), self.pos[1] + dp(1)
+                size: self.size[0] - dp(2), self.size[1] - dp(2)
+                radius: [dp(9)]
+            StencilPush
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [dp(9)]
+            StencilUse
+
+        AsyncImage:
+            source: root.first_page
+            size: self.parent.size
+            pos: self.parent.pos
+            allow_stretch: True
+            keep_ratio: True
+            fit_mode: 'cover'
+
+            canvas.after:
+                StencilUnUse
+                StencilPop
+
+    BoxLayout:
+        orientation: 'vertical'
+        size_hint_x: 1
+
+        Label:
+            id: title
+            text: root.title
+            shorten: True
+            color: 0, 0, 0, 1
+            bold: True
+            font_size: root.height * 0.2
+            halign: 'left'
+            valign: 'middle'
+            text_size: self.size
+
+        Label:
+            id: subtitle
+            text: "Изображений: " + str(root.pages)
+            shorten: True
+            color: 0, 0, 0, 1
+            font_size: root.height * 0.15
+            halign: 'left'
+            valign: 'middle'
+            text_size: self.size

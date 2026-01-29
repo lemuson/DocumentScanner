@@ -1,0 +1,62 @@
+<MainScreen>:
+    FloatLayout:
+        canvas.before:
+            Color:
+                rgba: 1, 1, 1, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        BoxLayout:
+            orientation: 'horizontal'
+            padding: dp(10)
+            spacing: dp(10)
+            size_hint: 1, 1
+            pos_hint: {"center_x": 0.5, "center_y": 0.5}
+
+            canvas.before:
+                Color:
+                    rgba: 1, 1, 1, 1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            Widget:
+                size_hint_x: 0.05
+
+            ScrollView:
+                do_scroll_x: False
+                do_scroll_y: True
+                bar_width: 0
+
+                BoxLayout:
+                    id: content
+                    orientation: 'vertical'
+                    size_hint_y: None
+                    height: self.minimum_height
+                    spacing: dp(15)
+                    padding: dp(5)
+
+            Widget:
+                size_hint_x: 0.05
+
+        AnchorLayout:
+            pos_hint: {"center_x": 0.5}
+            size_hint_x: None
+            anchor_x: "center"
+            anchor_y: "center"
+            padding: [30, 0, 30, 0]
+            y: dp(25)
+
+            BoxLayout:
+                id: toolbar
+                orientation: 'horizontal'
+                size_hint_x: None
+                height: dp(70)
+                spacing: dp(10)
+                padding: [30, 0, 30, 0]
+                width: self.minimum_width
+
+                RoundButton:
+                    icon: "Assets/icons/add.png"
+                    on_release: root.add_document()

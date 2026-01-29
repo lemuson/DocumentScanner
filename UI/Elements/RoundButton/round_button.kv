@@ -1,0 +1,25 @@
+<RoundButton@Button>:
+    icon: ""
+    size_hint: None, None
+    width: dp(65)
+    height: dp(65)
+    background_color: 0, 0, 0, 0
+    pos_hint: {'center_x': 0.5}
+    y: dp(25)
+    canvas.before:
+        Color:
+            rgba: 0, 0, 0, 1
+        Ellipse:
+            pos: self.pos
+            size: self.size
+
+    RelativeLayout:
+        size: root.size
+        pos: root.pos
+
+        Image:
+            source: root.icon
+            size_hint: 0.6, 0.6
+            allow_stretch: True
+            keep_ratio: True
+            pos_hint: {"center_x": 0.5, "center_y": 0.5}

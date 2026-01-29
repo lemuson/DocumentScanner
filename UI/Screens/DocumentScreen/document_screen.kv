@@ -1,0 +1,111 @@
+<DocumentScreen>:
+    FloatLayout:
+        canvas.before:
+            Color:
+                rgba: 1, 1, 1, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint: 1, 1
+
+            TextInput:
+                id: title
+                hint_text: "Название"
+                multiline: False
+                size_hint_y: None
+                height: dp(50)
+                text_size: self.size
+                foreground_color: 0, 0, 0, 1
+                hint_text_color: 0.5, 0.5, 0.5, 1
+                background_color: 0, 0, 0, 0
+                font_size: dp(18)
+                bold: True
+                padding: [10, (self.height - self.line_height) / 2]
+
+                on_focus:
+                    if not self.focus: root.rename_document(self.text)
+
+                canvas.after:
+                    Color:
+                        rgba: 0, 0, 0, 1
+                    Rectangle:
+                        pos: self.x, self.y
+                        size: self.width, dp(1)
+
+            BoxLayout:
+                orientation: 'horizontal'
+                padding: dp(10)
+                spacing: dp(10)
+                size_hint_y: 1
+
+                Widget:
+                    size_hint_x: 0.1
+
+                ScrollView:
+                    do_scroll_x: False
+                    do_scroll_y: True
+                    bar_width: 3
+                    on_scroll_start: title.focus = False
+
+                    BoxLayout:
+                        id: content
+                        orientation: 'vertical'
+                        size_hint_y: None
+                        height: self.minimum_height
+                        spacing: dp(15)
+
+                Widget:
+                    size_hint_x: 0.1
+
+            Widget:
+                size_hint_y: None
+                height: dp(95)
+
+        RecycleView:
+            size_hint: 0.8, None
+            height: dp(70)
+            do_scroll_x: True
+            pos_hint: {"center_x": 0.5}
+            y: dp(25)
+            bar_width: 0
+
+            canvas.before:
+                Color:
+                    rgba: 0, 0, 0, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [self.height / 2]
+
+            AnchorLayout:
+                size_hint_x: None
+                width: max(self.parent.width, toolbar.minimum_width)
+                anchor_x: "center"
+                anchor_y: "center"
+
+                BoxLayout:
+                    id: toolbar
+                    orientation: 'horizontal'
+                    size_hint_x: None
+                    height: dp(70)
+                    padding: [30, 0, 30, 0]
+                    width: self.minimum_width
+
+                    RoundButton:
+                        icon: 'Assets/icons/delete.png'
+                        on_release: root.delete_document()
+
+                    RoundButton:
+                        icon: 'Assets/icons/add.png'
+                        on_release: root.add_images()
+
+                    RoundButton:
+                        icon: 'Assets/icons/download.png'
+                        on_release: root.download_document()
+
+                    RoundButton:
+                        icon: 'Assets/icons/back.png'
+                        on_release: root.open_main_screen()

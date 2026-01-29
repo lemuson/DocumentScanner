@@ -1,0 +1,73 @@
+<ImageItem@BoxLayout>:
+    id_image: None
+    path: None
+    texture: None
+    delete_callback: None
+    download_callback: None
+    edit_callback: None
+
+    orientation: 'vertical'
+    size_hint_y: None
+    height: img_container.height + dp(10)
+    padding: dp(5)
+    texture: None
+
+    RelativeLayout:
+        id: img_container
+        size_hint_y: None
+        height: img_widget.height if root.texture else dp(150)
+
+        Widget:
+            id: img_widget
+            size_hint: 1, None
+            height: self.width * (root.texture.height / root.texture.width) if root.texture and root.texture.width > 0 else dp(150)
+            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+            canvas:
+                Color:
+                    rgba: 1, 1, 1, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [dp(15),]
+                    texture: root.texture
+
+        AnchorLayout:
+            anchor_x: 'center'
+            anchor_y: 'top'
+            size_hint: 1, None
+            height: min(img_widget.width * 0.15, dp(60)) + dp(10)
+            padding: [0, dp(5), 0, 0]
+
+            BoxLayout:
+                size_hint: None, None
+                height: min(img_widget.width * 0.15, dp(60))
+                #width: (min(img_widget.width * 0.15, dp(60))) * 3 + dp(40)
+                width: (min(img_widget.width * 0.15, dp(60))) * 2 + dp(40)
+                spacing: dp(20)
+                opacity: 0.7 if root.id_image else 0
+                disabled: False if root.id_image else True
+
+                RoundButton:
+                    icon: "Assets/icons/delete.png"
+                    size_hint: None, None
+                    width: min(img_widget.width * 0.15, dp(60))
+                    height: min(img_widget.width * 0.15, dp(60))
+                    on_release:
+                        if root.delete_callback: root.delete_callback(root)
+
+                RoundButton:
+                    icon: "Assets/icons/download.png"
+                    size_hint: None, None
+                    width: min(img_widget.width * 0.15, dp(60))
+                    height: min(img_widget.width * 0.15, dp(60))
+                    on_release:
+                        if root.download_callback: root.download_callback(root)
+
+#                RoundButton:
+#                    icon: "Assets/icons/edit.png"
+#                    size_hint: None, None
+#                    width: min(img_widget.width * 0.15, dp(60))
+#                    height: min(img_widget.width * 0.15, dp(60))
+#                    on_release:
+#                        if root.edit_callback: root.edit_callback(root)
